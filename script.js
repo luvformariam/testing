@@ -4,7 +4,7 @@ let gameState = 'start';
 let plantStates = ['seed', 'seed', 'seed']; // Three plants
 let plantTypes = ['sunflower', 'sunflower', 'sunflower']; // Will be randomly selected
 let wateringClicks = [0, 0, 0]; // Clicks for each plant
-let timeLimit = 12; // Changed to 12 seconds
+let timeLimit = 25; // Changed to 25 seconds
 let startTime;
 let wateringMeters = [0, 0, 0]; // Water level for each plant
 let lastWaterDecrease = 0;
@@ -381,7 +381,7 @@ function drawProgressInfo() {
     
     if (hopeBlossomUnlocked) {
         fill(255, 215, 0);
-        text("Hope Blossom Unlocked!", 100, 100);
+        text("Hope Blossom Unlocked!", 100, 150);
     }
 }
 
