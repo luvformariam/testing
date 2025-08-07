@@ -133,7 +133,7 @@ function drawWinScreen() {
     text('Congratulations! You brought hope to the world!', width / 2, height / 3);
 
     // Draw the Hope Blossom in win screen
-    drawHopeBlossom(400, 350);
+    drawHopeBlossom(400, 420);
 
     fill(0, 150, 0);
     rect(width / 2 - 75, height - 100, 150, 40, 10);
