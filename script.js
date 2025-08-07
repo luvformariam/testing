@@ -53,10 +53,10 @@ function drawStartScreen() {
     text('Warning: If the water runs out, your plant will die!', width / 2, height / 1.6);
     
     fill(0, 100, 200);
-    rect(width / 2 - 75, height / 2 + 50, 150, 40, 10);
+    rect(width / 2 - 75, height / 2 + 100, 150, 40, 10);
     fill(255);
     textSize(18);
-    text("Start", width / 2, height / 2 + 75);
+    text("Start", width / 2, height / 2 + 125);
 }
 
 function drawGameplayScreen() {
@@ -181,7 +181,7 @@ function drawTimer() {
 }
 
 function mousePressed() {
-    if (gameState === 'start' && mouseX > width / 2 - 75 && mouseX < width / 2 + 75 && mouseY > height / 2 + 50 && mouseY < height / 2 + 90) {
+    if (gameState === 'start' && mouseX > width / 2 - 75 && mouseX < width / 2 + 75 && mouseY > height / 2 + 100 && mouseY < height / 2 + 140) {
         gameState = 'gameplay';
         startTime = millis();
         lastWaterDecrease = millis();
