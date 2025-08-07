@@ -1,4 +1,3 @@
-
 // VARIABLES
 let gameState = 'start';
 let plantStates = ['seed', 'seed', 'seed']; // Three plants
@@ -16,7 +15,7 @@ let plantPositions = [
 
 // PRELOAD LOADS FILES
 function preload() {
-    
+
 }
 
 // SETUP RUNS ONCE
@@ -44,20 +43,20 @@ function drawStartScreen() {
     fill(255);
     textSize(48);
     text('The Journey of Hope', width / 2, height / 3);
-    
+
     textSize(20);
     text('How to Play:', width / 2, height / 2.5);
-    
+
     textSize(16);
     text('1. Click on any plant pot to water it', width / 2, height / 2.2);
     text('2. Keep all water meters full (blue bars)', width / 2, height / 2.05);
     text('3. Grow 3 different random plants!', width / 2, height / 1.9);
-    text('4. Survive for 12 seconds to win!', width / 2, height / 1.76);
-    
+    text('4. After 3 plants, unlock the Hope Blossom to win!', width / 2, height / 1.76);
+
     textSize(14);
     fill(255, 200, 200);
     text('Warning: If any plant\'s water runs out, you lose!', width / 2, height / 1.6);
-    
+
     fill(0, 100, 200);
     rect(width / 2 - 75, height / 2 + 100, 150, 40, 10);
     fill(255);
@@ -68,15 +67,15 @@ function drawStartScreen() {
 function drawGameplayScreen() {
     background(173, 216, 230);
     drawGround();
-    
+
     // Draw all three plants
     for (let i = 0; i < 3; i++) {
         drawPlant(plantPositions[i].x, plantPositions[i].y, i);
         drawIndividualWateringMeter(i);
     }
-    
+
     drawTimer();
-    
+
     // Decrease watering meter over time for all plants
     if (millis() - lastWaterDecrease > 500) { // Every 0.5 seconds
         for (let i = 0; i < 3; i++) {
@@ -84,7 +83,7 @@ function drawGameplayScreen() {
         }
         lastWaterDecrease = millis();
     }
-    
+
     // Check if any plant dies from lack of water
     for (let i = 0; i < 3; i++) {
         if (wateringMeters[i] <= 0 && plantStates[i] !== 'seed') {
@@ -92,7 +91,7 @@ function drawGameplayScreen() {
             gameState = 'lose';
         }
     }
-    
+
     // Check if time has expired
     let timeElapsed = (millis() - startTime) / 1000;
     if (timeElapsed > timeLimit) {
@@ -104,7 +103,7 @@ function drawGameplayScreen() {
                 break;
             }
         }
-        
+
         if (allMature) {
             gameState = 'win';
         } else {
@@ -118,12 +117,12 @@ function drawWinScreen() {
     fill(255);
     textSize(48);
     text('Amazing! You grew 3 beautiful plants!', width / 2, height / 4);
-    
+
     // Draw all plants in win screen
     for (let i = 0; i < 3; i++) {
         drawPlant(plantPositions[i].x, plantPositions[i].y + 50, i);
     }
-    
+
     fill(0, 150, 0);
     rect(width / 2 - 75, height - 100, 150, 40, 10);
     fill(255);
@@ -135,7 +134,7 @@ function drawLoseScreen() {
     background(200, 80, 80);
     fill(255);
     textSize(48);
-    
+
     // Check what caused the loss
     let hasDeadPlant = false;
     for (let i = 0; i < 3; i++) {
@@ -144,18 +143,18 @@ function drawLoseScreen() {
             break;
         }
     }
-    
+
     if (hasDeadPlant) {
         text('A plant withered away...', width / 2, height / 4);
     } else {
         text('Time ran out!', width / 2, height / 4);
     }
-    
+
     // Draw all plants in lose screen
     for (let i = 0; i < 3; i++) {
         drawPlant(plantPositions[i].x, plantPositions[i].y + 50, i);
     }
-    
+
     fill(150, 0, 0);
     rect(width / 2 - 75, height - 100, 150, 40, 10);
     fill(255);
@@ -166,7 +165,7 @@ function drawLoseScreen() {
 function drawGround() {
     fill(139, 69, 19);
     rect(0, height / 2 + 50, width, height / 2 - 50);
-    
+
     // Draw plant pots
     fill(101, 67, 33);
     for (let i = 0; i < 3; i++) {
@@ -177,7 +176,7 @@ function drawGround() {
 function drawPlant(x, y, plantIndex) {
     let state = plantStates[plantIndex];
     let type = plantTypes[plantIndex];
-    
+
     switch (state) {
         case 'seed':
             fill(88, 41, 0);
@@ -204,7 +203,7 @@ function drawSprout(x, y, plantType) {
     fill(139, 69, 19);
     rect(x - 3, y - 50, 6, 50);
     fill(34, 139, 34);
-    
+
     if (plantType === 'cactus') {
         // Cactus sprout - more rectangular
         fill(50, 150, 50);
@@ -220,7 +219,7 @@ function drawSprout(x, y, plantType) {
 function drawMaturePlant(x, y, plantType) {
     // Draw stem
     fill(139, 69, 19);
-    
+
     switch (plantType) {
         case 'sunflower':
             rect(x - 5, y - 100, 10, 100);
@@ -233,7 +232,7 @@ function drawMaturePlant(x, y, plantType) {
             fill(139, 69, 19);
             ellipse(x, y - 100, 15, 15);
             break;
-            
+
         case 'rose':
             rect(x - 4, y - 90, 8, 90);
             fill(34, 139, 34);
@@ -245,7 +244,7 @@ function drawMaturePlant(x, y, plantType) {
             fill(139, 0, 0);
             ellipse(x, y - 90, 12, 12);
             break;
-            
+
         case 'tulip':
             rect(x - 3, y - 85, 6, 85);
             fill(34, 139, 34);
@@ -257,7 +256,7 @@ function drawMaturePlant(x, y, plantType) {
             ellipse(x + 8, y - 85, 16, 25);
             ellipse(x, y - 90, 16, 25);
             break;
-            
+
         case 'cactus':
             // No traditional stem for cactus
             fill(50, 150, 50);
@@ -271,7 +270,7 @@ function drawMaturePlant(x, y, plantType) {
             fill(255, 105, 180);
             ellipse(x, y - 80, 15, 15);
             break;
-            
+
         case 'vine':
             rect(x - 3, y - 70, 6, 70);
             fill(34, 139, 34);
@@ -292,12 +291,12 @@ function drawMaturePlant(x, y, plantType) {
 function drawIndividualWateringMeter(plantIndex) {
     let x = plantPositions[plantIndex].x - 40;
     let y = 50;
-    
+
     fill(200);
     rect(x, y, 15, 80);
     fill(0, 100, 200);
     rect(x, y + (80 - wateringMeters[plantIndex] * 0.8), 15, wateringMeters[plantIndex] * 0.8);
-    
+
     fill(255);
     textSize(12);
     text("H2O", x + 7.5, y - 5);
@@ -306,11 +305,11 @@ function drawIndividualWateringMeter(plantIndex) {
 function drawTimer() {
     let timeElapsed = (millis() - startTime) / 1000;
     let timeRemaining = max(0, timeLimit - timeElapsed);
-    
+
     fill(255);
     textSize(20);
     text("Time: " + timeRemaining.toFixed(1) + "s", width - 100, 40);
-    
+
     // Timer bar
     fill(200);
     rect(width - 150, 50, 100, 15);
@@ -323,7 +322,7 @@ function mousePressed() {
         gameState = 'gameplay';
         startTime = millis();
         lastWaterDecrease = millis();
-        
+
         // Randomly select plant types for each plant
         let availablePlantTypes = ['sunflower', 'rose', 'tulip', 'cactus', 'vine'];
         for (let i = 0; i < 3; i++) {
@@ -336,7 +335,7 @@ function mousePressed() {
             if (distance < 50 && plantStates[i] !== 'dead') { // Click within plant area
                 wateringClicks[i]++;
                 wateringMeters[i] = min(100, wateringMeters[i] + 25);
-                
+
                 // Plant growth stages require sufficient watering
                 if (wateringClicks[i] >= 2 && wateringMeters[i] > 30) {
                     plantStates[i] = 'sprout';
