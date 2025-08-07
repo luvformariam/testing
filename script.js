@@ -330,6 +330,11 @@ function drawMaturePlant(x, y, plantType) {
 }
 
 function drawIndividualWateringMeter(plantIndex) {
+    // Skip middle plant's water meter if Hope Blossom is unlocked
+    if (plantIndex === 1 && hopeBlossomUnlocked) {
+        return;
+    }
+
     let x = plantPositions[plantIndex].x - 40;
     let y = 50;
 
@@ -346,7 +351,8 @@ function drawIndividualWateringMeter(plantIndex) {
 function drawHopeBlossomWaterMeter() {
     if (!hopeBlossomUnlocked || hopeBlossomState === 'locked') return;
 
-    let x = 360;
+    // Position in middle where plant 1's water meter was
+    let x = plantPositions[1].x - 40;
     let y = 50;
 
     fill(200);
