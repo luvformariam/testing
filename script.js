@@ -3,7 +3,7 @@
 let gameState = 'start';
 let plantState = 'seed';
 let wateringClicks = 0;
-let timeLimit = 10; // Increased from 3 to 10 seconds
+let timeLimit = 8; // Changed to 8 seconds for more challenge
 let startTime;
 let wateringMeter = 0;
 let lastWaterDecrease = 0;
@@ -46,7 +46,7 @@ function drawStartScreen() {
     text('1. Click anywhere to water your plant', width / 2, height / 2.2);
     text('2. Keep the water meter full (blue bar on left)', width / 2, height / 2.05);
     text('3. Watch your plant grow from seed → sprout → flower', width / 2, height / 1.9);
-    text('4. Survive for 10 seconds to win!', width / 2, height / 1.76);
+    text('4. Survive for 8 seconds to win!', width / 2, height / 1.76);
     
     textSize(14);
     fill(255, 200, 200);
