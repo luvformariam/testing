@@ -4,7 +4,7 @@ let gameState = 'start';
 let plantStates = ['seed', 'seed', 'seed']; // Three plants
 let plantTypes = ['sunflower', 'sunflower', 'sunflower']; // Will be randomly selected
 let wateringClicks = [0, 0, 0]; // Clicks for each plant
-let timeLimit = 8; // Changed to 8 seconds for more challenge
+let timeLimit = 12; // Changed to 12 seconds
 let startTime;
 let wateringMeters = [0, 0, 0]; // Water level for each plant
 let lastWaterDecrease = 0;
@@ -52,7 +52,7 @@ function drawStartScreen() {
     text('1. Click on any plant pot to water it', width / 2, height / 2.2);
     text('2. Keep all water meters full (blue bars)', width / 2, height / 2.05);
     text('3. Grow 3 different random plants!', width / 2, height / 1.9);
-    text('4. Survive for 8 seconds to win!', width / 2, height / 1.76);
+    text('4. Survive for 12 seconds to win!', width / 2, height / 1.76);
     
     textSize(14);
     fill(255, 200, 200);
