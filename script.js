@@ -44,7 +44,28 @@ function draw() {
 }
 
 function drawStartScreen() {
-    background(10, 10, 30);
+    // Create a plant-themed gradient background
+    for (let i = 0; i <= height; i++) {
+        let inter = map(i, 0, height, 0, 1);
+        let c = lerpColor(color(135, 206, 235), color(34, 139, 34), inter); // Sky blue to forest green
+        stroke(c);
+        line(0, i, width, i);
+    }
+    
+    // Add some decorative plant silhouettes in the background
+    fill(20, 80, 20, 100); // Semi-transparent dark green
+    // Tree silhouettes
+    ellipse(100, height - 100, 80, 120);
+    ellipse(150, height - 80, 60, 100);
+    ellipse(650, height - 120, 100, 140);
+    ellipse(700, height - 90, 70, 110);
+    
+    // Grass silhouettes at bottom
+    for (let x = 0; x < width; x += 20) {
+        let grassHeight = random(20, 40);
+        rect(x, height - grassHeight, 15, grassHeight);
+    }
+    
     fill(255);
     textSize(48);
     text('The Journey of Hope', width / 2, height / 3);
