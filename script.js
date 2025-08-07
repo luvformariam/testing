@@ -79,9 +79,9 @@ function drawGameplayScreen() {
         drawIndividualWateringMeter(i);
     }
 
-    // Draw Hope Blossom if unlocked
+    // Draw Hope Blossom if unlocked (positioned at middle plant location)
     if (hopeBlossomUnlocked) {
-        drawHopeBlossom();
+        drawHopeBlossom(plantPositions[1].x, plantPositions[1].y);
         drawHopeBlossomWaterMeter();
     }
 
@@ -167,14 +167,19 @@ function drawGround() {
         ellipse(plantPositions[i].x, plantPositions[i].y + 30, 80, 40);
     }
 
-    // Draw Hope Blossom pot if unlocked
+    // Draw Hope Blossom pot if unlocked (replace middle plant pot)
     if (hopeBlossomUnlocked) {
         fill(218, 165, 32); // Golden pot for Hope Blossom
-        ellipse(400, 300, 100, 50);
+        ellipse(plantPositions[1].x, plantPositions[1].y + 30, 100, 50);
     }
 }
 
 function drawPlant(x, y, plantIndex) {
+    // If Hope Blossom is unlocked and this is the middle plant, don't draw it
+    if (plantIndex === 1 && hopeBlossomUnlocked) {
+        return;
+    }
+
     let state = plantStates[plantIndex];
     let type = plantTypes[plantIndex];
 
@@ -409,7 +414,7 @@ function mousePressed() {
     } else if (gameState === 'gameplay') {
         // Check Hope Blossom click first (if unlocked)
         if (hopeBlossomUnlocked && hopeBlossomState !== 'locked') {
-            let distance = dist(mouseX, mouseY, 400, 270);
+            let distance = dist(mouseX, mouseY, plantPositions[1].x, plantPositions[1].y);
             if (distance < 60) {
                 hopeBlossomWaterClicks++;
                 hopeBlossomWaterMeter = min(125, hopeBlossomWaterMeter + 20); // Needs more water
