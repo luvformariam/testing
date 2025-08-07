@@ -381,7 +381,7 @@ function drawProgressInfo() {
     
     if (hopeBlossomUnlocked) {
         fill(255, 215, 0);
-        text("Hope Blossom Unlocked!", 100, 50);
+        text("Hope Blossom Unlocked!", 100, 70);
     }
 }
 
