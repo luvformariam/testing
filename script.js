@@ -2,7 +2,7 @@
 let gameState = 'start';
 let plantState = 'seed';
 let wateringClicks = 0;
-let timeLimit = 5;
+let timeLimit = 3;
 let startTime;
 let wateringMeter = 0;
 
