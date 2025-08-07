@@ -1,4 +1,3 @@
-
 // VARIABLES
 let gameState = 'start';
 let plantStates = ['seed', 'seed', 'seed']; // Three plants
@@ -15,7 +14,7 @@ let hopeBlossomWaterClicks = 0;
 let hopeBlossomWaterMeter = 0;
 let plantPositions = [
     {x: 200, y: 450},
-    {x: 400, y: 450}, 
+    {x: 400, y: 450},
     {x: 600, y: 450}
 ];
 
@@ -96,12 +95,12 @@ function drawGameplayScreen() {
                 wateringMeters[i] = max(0, wateringMeters[i] - 3);
             }
         }
-        
+
         // Decrease Hope Blossom water if active
         if (hopeBlossomUnlocked && hopeBlossomState !== 'locked' && hopeBlossomState !== 'seed') {
             hopeBlossomWaterMeter = max(0, hopeBlossomWaterMeter - 5); // Faster decrease for Hope Blossom
         }
-        
+
         lastWaterDecrease = millis();
     }
 
@@ -378,13 +377,18 @@ function drawTimer() {
     rect(width - 150, 50, 100, 15);
     fill(timeRemaining < 3 ? color(255, 0, 0) : color(0, 255, 0));
     rect(width - 150, 50, (timeRemaining / timeLimit) * 100, 15);
+
+    // Check if time is up
+    if (timeRemaining <= 0) {
+        gameState = 'lose';
+    }
 }
 
 function drawProgressInfo() {
     fill(255);
     textSize(16);
     text("Plants Grown: " + plantsGrown + "/3", 100, 30);
-    
+
     if (hopeBlossomUnlocked) {
         fill(255, 215, 0);
         text("Hope Blossom Unlocked!", 100, 150);
@@ -436,14 +440,14 @@ function mousePressed() {
                     if (plantStates[i] !== 'plant') {
                         plantStates[i] = 'plant';
                         plantsGrown++;
-                        
+
                         // Reset this plant after a delay
                         setTimeout(() => {
                             if (gameState === 'gameplay') {
                                 resetPlant(i);
                             }
                         }, 2000);
-                        
+
                         // Unlock Hope Blossom after 3 plants
                         if (plantsGrown >= 3 && !hopeBlossomUnlocked) {
                             hopeBlossomUnlocked = true;
@@ -465,7 +469,7 @@ function resetPlant(plantIndex) {
     plantStates[plantIndex] = 'seed';
     wateringClicks[plantIndex] = 0;
     wateringMeters[plantIndex] = 0;
-    
+
     // Assign new random plant type
     let availablePlantTypes = ['sunflower', 'rose', 'tulip', 'cactus', 'vine'];
     plantTypes[plantIndex] = availablePlantTypes[Math.floor(Math.random() * availablePlantTypes.length)];
