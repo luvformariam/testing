@@ -1,13 +1,18 @@
 
 // VARIABLES
 let gameState = 'start';
-let plantState = 'seed';
-let wateringClicks = 0;
+let plantStates = ['seed', 'seed', 'seed']; // Three plants
+let plantTypes = ['sunflower', 'sunflower', 'sunflower']; // Will be randomly selected
+let wateringClicks = [0, 0, 0]; // Clicks for each plant
 let timeLimit = 8; // Changed to 8 seconds for more challenge
 let startTime;
-let wateringMeter = 0;
+let wateringMeters = [0, 0, 0]; // Water level for each plant
 let lastWaterDecrease = 0;
-let plantType = 'sunflower'; // Will be randomly selected
+let plantPositions = [
+    {x: 200, y: 450},
+    {x: 400, y: 450}, 
+    {x: 600, y: 450}
+];
 
 // PRELOAD LOADS FILES
 function preload() {
@@ -44,14 +49,14 @@ function drawStartScreen() {
     text('How to Play:', width / 2, height / 2.5);
     
     textSize(16);
-    text('1. Click anywhere to water your plant', width / 2, height / 2.2);
-    text('2. Keep the water meter full (blue bar on left)', width / 2, height / 2.05);
-    text('3. Watch your plant grow (you\'ll get a random plant type!)', width / 2, height / 1.9);
+    text('1. Click on any plant pot to water it', width / 2, height / 2.2);
+    text('2. Keep all water meters full (blue bars)', width / 2, height / 2.05);
+    text('3. Grow 3 different random plants!', width / 2, height / 1.9);
     text('4. Survive for 8 seconds to win!', width / 2, height / 1.76);
     
     textSize(14);
     fill(255, 200, 200);
-    text('Warning: If the water runs out, your plant will die!', width / 2, height / 1.6);
+    text('Warning: If any plant\'s water runs out, you lose!', width / 2, height / 1.6);
     
     fill(0, 100, 200);
     rect(width / 2 - 75, height / 2 + 100, 150, 40, 10);
@@ -63,26 +68,44 @@ function drawStartScreen() {
 function drawGameplayScreen() {
     background(173, 216, 230);
     drawGround();
-    drawPlant(width / 2, height / 2 + 100);
-    drawWateringMeter();
+    
+    // Draw all three plants
+    for (let i = 0; i < 3; i++) {
+        drawPlant(plantPositions[i].x, plantPositions[i].y, i);
+        drawIndividualWateringMeter(i);
+    }
+    
     drawTimer();
     
-    // Decrease watering meter over time
+    // Decrease watering meter over time for all plants
     if (millis() - lastWaterDecrease > 500) { // Every 0.5 seconds
-        wateringMeter = max(0, wateringMeter - 3);
+        for (let i = 0; i < 3; i++) {
+            wateringMeters[i] = max(0, wateringMeters[i] - 3);
+        }
         lastWaterDecrease = millis();
     }
     
-    // Check if plant dies from lack of water
-    if (wateringMeter <= 0 && plantState !== 'seed') {
-        plantState = 'dead';
-        gameState = 'lose';
+    // Check if any plant dies from lack of water
+    for (let i = 0; i < 3; i++) {
+        if (wateringMeters[i] <= 0 && plantStates[i] !== 'seed') {
+            plantStates[i] = 'dead';
+            gameState = 'lose';
+        }
     }
     
     // Check if time has expired
     let timeElapsed = (millis() - startTime) / 1000;
     if (timeElapsed > timeLimit) {
-        if (plantState === 'plant' && wateringMeter > 0) {
+        // Check if all plants are mature and alive
+        let allMature = true;
+        for (let i = 0; i < 3; i++) {
+            if (plantStates[i] !== 'plant' || wateringMeters[i] <= 0) {
+                allMature = false;
+                break;
+            }
+        }
+        
+        if (allMature) {
             gameState = 'win';
         } else {
             gameState = 'lose';
@@ -94,48 +117,77 @@ function drawWinScreen() {
     background(150, 200, 150);
     fill(255);
     textSize(48);
-    text('Congrats! You grew a beautiful plant!', width / 2, height / 3);
-    drawPlant(width / 2, height / 2 + 100);
+    text('Amazing! You grew 3 beautiful plants!', width / 2, height / 4);
+    
+    // Draw all plants in win screen
+    for (let i = 0; i < 3; i++) {
+        drawPlant(plantPositions[i].x, plantPositions[i].y + 50, i);
+    }
+    
     fill(0, 150, 0);
-    rect(width / 2 - 75, height / 2 + 150, 150, 40, 10);
+    rect(width / 2 - 75, height - 100, 150, 40, 10);
     fill(255);
     textSize(18);
-    text("Play Again", width / 2, height / 2 + 175);
+    text("Play Again", width / 2, height - 75);
 }
 
 function drawLoseScreen() {
     background(200, 80, 80);
     fill(255);
     textSize(48);
-    if (plantState === 'dead') {
-        text('The plant withered away...', width / 2, height / 3);
-    } else {
-        text('Time ran out!', width / 2, height / 3);
+    
+    // Check what caused the loss
+    let hasDeadPlant = false;
+    for (let i = 0; i < 3; i++) {
+        if (plantStates[i] === 'dead') {
+            hasDeadPlant = true;
+            break;
+        }
     }
-    drawPlant(width / 2, height / 2 + 100);
+    
+    if (hasDeadPlant) {
+        text('A plant withered away...', width / 2, height / 4);
+    } else {
+        text('Time ran out!', width / 2, height / 4);
+    }
+    
+    // Draw all plants in lose screen
+    for (let i = 0; i < 3; i++) {
+        drawPlant(plantPositions[i].x, plantPositions[i].y + 50, i);
+    }
+    
     fill(150, 0, 0);
-    rect(width / 2 - 75, height / 2 + 150, 150, 40, 10);
+    rect(width / 2 - 75, height - 100, 150, 40, 10);
     fill(255);
     textSize(18);
-    text("Try Again", width / 2, height / 2 + 175);
+    text("Try Again", width / 2, height - 75);
 }
 
 function drawGround() {
     fill(139, 69, 19);
     rect(0, height / 2 + 50, width, height / 2 - 50);
+    
+    // Draw plant pots
+    fill(101, 67, 33);
+    for (let i = 0; i < 3; i++) {
+        ellipse(plantPositions[i].x, plantPositions[i].y + 30, 80, 40);
+    }
 }
 
-function drawPlant(x, y) {
-    switch (plantState) {
+function drawPlant(x, y, plantIndex) {
+    let state = plantStates[plantIndex];
+    let type = plantTypes[plantIndex];
+    
+    switch (state) {
         case 'seed':
             fill(88, 41, 0);
             ellipse(x, y, 20, 15);
             break;
         case 'sprout':
-            drawSprout(x, y);
+            drawSprout(x, y, type);
             break;
         case 'plant':
-            drawMaturePlant(x, y);
+            drawMaturePlant(x, y, type);
             break;
         case 'dead':
             fill(100, 50, 0);
@@ -147,7 +199,7 @@ function drawPlant(x, y) {
     }
 }
 
-function drawSprout(x, y) {
+function drawSprout(x, y, plantType) {
     // Basic stem for all plants
     fill(139, 69, 19);
     rect(x - 3, y - 50, 6, 50);
@@ -165,7 +217,7 @@ function drawSprout(x, y) {
     }
 }
 
-function drawMaturePlant(x, y) {
+function drawMaturePlant(x, y, plantType) {
     // Draw stem
     fill(139, 69, 19);
     
@@ -237,14 +289,18 @@ function drawMaturePlant(x, y) {
     }
 }
 
-function drawWateringMeter() {
+function drawIndividualWateringMeter(plantIndex) {
+    let x = plantPositions[plantIndex].x - 40;
+    let y = 50;
+    
     fill(200);
-    rect(50, 50, 20, 100);
+    rect(x, y, 15, 80);
     fill(0, 100, 200);
-    rect(50, 50 + (100 - wateringMeter), 20, wateringMeter);
+    rect(x, y + (80 - wateringMeters[plantIndex] * 0.8), 15, wateringMeters[plantIndex] * 0.8);
+    
     fill(255);
-    textSize(16);
-    text("Water", 60, 40);
+    textSize(12);
+    text("H2O", x + 7.5, y - 5);
 }
 
 function drawTimer() {
@@ -267,36 +323,43 @@ function mousePressed() {
         gameState = 'gameplay';
         startTime = millis();
         lastWaterDecrease = millis();
-        // Randomly select a plant type
-        let plantTypes = ['sunflower', 'rose', 'tulip', 'cactus', 'vine'];
-        plantType = plantTypes[Math.floor(Math.random() * plantTypes.length)];
+        
+        // Randomly select plant types for each plant
+        let availablePlantTypes = ['sunflower', 'rose', 'tulip', 'cactus', 'vine'];
+        for (let i = 0; i < 3; i++) {
+            plantTypes[i] = availablePlantTypes[Math.floor(Math.random() * availablePlantTypes.length)];
+        }
     } else if (gameState === 'gameplay') {
-        // Only water if plant is not dead
-        if (plantState !== 'dead') {
-            wateringClicks++;
-            wateringMeter = min(100, wateringMeter + 25);
-            
-            // Plant growth stages require sufficient watering
-            if (wateringClicks >= 2 && wateringMeter > 30) {
-                plantState = 'sprout';
-            }
-            if (wateringClicks >= 4 && wateringMeter > 60) {
-                plantState = 'plant';
+        // Check which plant was clicked
+        for (let i = 0; i < 3; i++) {
+            let distance = dist(mouseX, mouseY, plantPositions[i].x, plantPositions[i].y);
+            if (distance < 50 && plantStates[i] !== 'dead') { // Click within plant area
+                wateringClicks[i]++;
+                wateringMeters[i] = min(100, wateringMeters[i] + 25);
+                
+                // Plant growth stages require sufficient watering
+                if (wateringClicks[i] >= 2 && wateringMeters[i] > 30) {
+                    plantStates[i] = 'sprout';
+                }
+                if (wateringClicks[i] >= 4 && wateringMeters[i] > 60) {
+                    plantStates[i] = 'plant';
+                }
+                break; // Only water one plant per click
             }
         }
-    } else if (gameState === 'win' && mouseX > width / 2 - 75 && mouseX < width / 2 + 75 && mouseY > height / 2 + 150 && mouseY < height / 2 + 190) {
+    } else if (gameState === 'win' && mouseX > width / 2 - 75 && mouseX < width / 2 + 75 && mouseY > height - 100 && mouseY < height - 60) {
         resetGame();
-    } else if (gameState === 'lose' && mouseX > width / 2 - 75 && mouseX < width / 2 + 75 && mouseY > height / 2 + 150 && mouseY < height / 2 + 190) {
+    } else if (gameState === 'lose' && mouseX > width / 2 - 75 && mouseX < width / 2 + 75 && mouseY > height - 100 && mouseY < height - 60) {
         resetGame();
     }
 }
 
 function resetGame() {
     gameState = 'start';
-    plantState = 'seed';
-    wateringClicks = 0;
-    wateringMeter = 0;
+    plantStates = ['seed', 'seed', 'seed'];
+    plantTypes = ['sunflower', 'sunflower', 'sunflower'];
+    wateringClicks = [0, 0, 0];
+    wateringMeters = [0, 0, 0];
     startTime = 0;
     lastWaterDecrease = 0;
-    plantType = 'sunflower'; // Reset to default
 }
