@@ -1,10 +1,12 @@
+
 // VARIABLES
 let gameState = 'start';
 let plantState = 'seed';
 let wateringClicks = 0;
-let timeLimit = 3;
+let timeLimit = 10; // Increased from 3 to 10 seconds
 let startTime;
 let wateringMeter = 0;
+let lastWaterDecrease = 0;
 
 // PRELOAD LOADS FILES
 function preload() {
@@ -30,13 +32,16 @@ function draw() {
         drawLoseScreen();
     }
 }
+
 function drawStartScreen() {
     background(10, 10, 30);
     fill(255);
     textSize(48);
     text('The Journey of Hope', width / 2, height / 3);
     textSize(20);
-    text('Click to grow your plant!', width / 2, height / 2.2);
+    text('Water your plant before time runs out!', width / 2, height / 2.2);
+    textSize(16);
+    text('Click to water - keep the plant alive for 10 seconds!', width / 2, height / 2);
     fill(0, 100, 200);
     rect(width / 2 - 75, height / 2 + 50, 150, 40, 10);
     fill(255);
@@ -49,13 +54,28 @@ function drawGameplayScreen() {
     drawGround();
     drawPlant(width / 2, height / 2 + 100);
     drawWateringMeter();
-    if (millis() - startTime > timeLimit * 1000) {
-        if (plantState !== 'plant') {
+    drawTimer();
+    
+    // Decrease watering meter over time
+    if (millis() - lastWaterDecrease > 500) { // Every 0.5 seconds
+        wateringMeter = max(0, wateringMeter - 3);
+        lastWaterDecrease = millis();
+    }
+    
+    // Check if plant dies from lack of water
+    if (wateringMeter <= 0 && plantState !== 'seed') {
+        plantState = 'dead';
+        gameState = 'lose';
+    }
+    
+    // Check if time has expired
+    let timeElapsed = (millis() - startTime) / 1000;
+    if (timeElapsed > timeLimit) {
+        if (plantState === 'plant' && wateringMeter > 0) {
+            gameState = 'win';
+        } else {
             gameState = 'lose';
         }
-    }
-    if (plantState === 'plant') {
-        gameState = 'win';
     }
 }
 
@@ -76,12 +96,17 @@ function drawLoseScreen() {
     background(200, 80, 80);
     fill(255);
     textSize(48);
-    text('The plant withered away...', width / 2, height / 3);
+    if (plantState === 'dead') {
+        text('The plant withered away...', width / 2, height / 3);
+    } else {
+        text('Time ran out!', width / 2, height / 3);
+    }
+    drawPlant(width / 2, height / 2 + 100);
     fill(150, 0, 0);
-    rect(width / 2 - 75, height / 2 + 50, 150, 40, 10);
+    rect(width / 2 - 75, height / 2 + 150, 150, 40, 10);
     fill(255);
     textSize(18);
-    text("Try Again", width / 2, height / 2 + 75);
+    text("Try Again", width / 2, height / 2 + 175);
 }
 
 function drawGround() {
@@ -111,8 +136,11 @@ function drawPlant(x, y) {
             ellipse(x, y - 100, 30, 30);
             break;
         case 'dead':
-            fill(50);
-            rect(x - 3, y - 50, 6, 50);
+            fill(100, 50, 0);
+            rect(x - 3, y - 30, 6, 30);
+            fill(139, 69, 19);
+            ellipse(x - 10, y - 20, 15, 10);
+            ellipse(x + 10, y - 15, 12, 8);
             break;
     }
 }
@@ -123,24 +151,47 @@ function drawWateringMeter() {
     fill(0, 100, 200);
     rect(50, 50 + (100 - wateringMeter), 20, wateringMeter);
     fill(255);
+    textSize(16);
     text("Water", 60, 40);
+}
+
+function drawTimer() {
+    let timeElapsed = (millis() - startTime) / 1000;
+    let timeRemaining = max(0, timeLimit - timeElapsed);
+    
+    fill(255);
+    textSize(20);
+    text("Time: " + timeRemaining.toFixed(1) + "s", width - 100, 40);
+    
+    // Timer bar
+    fill(200);
+    rect(width - 150, 50, 100, 15);
+    fill(timeRemaining < 3 ? color(255, 0, 0) : color(0, 255, 0));
+    rect(width - 150, 50, (timeRemaining / timeLimit) * 100, 15);
 }
 
 function mousePressed() {
     if (gameState === 'start' && mouseX > width / 2 - 75 && mouseX < width / 2 + 75 && mouseY > height / 2 + 50 && mouseY < height / 2 + 90) {
         gameState = 'gameplay';
         startTime = millis();
+        lastWaterDecrease = millis();
     } else if (gameState === 'gameplay') {
-        wateringClicks++;
-        wateringMeter = min(100, wateringMeter + 30);
-        if (wateringClicks === 1) {
-            plantState = 'sprout';
-        } else if (wateringClicks === 2) {
-            plantState = 'plant';
+        // Only water if plant is not dead
+        if (plantState !== 'dead') {
+            wateringClicks++;
+            wateringMeter = min(100, wateringMeter + 25);
+            
+            // Plant growth stages require sufficient watering
+            if (wateringClicks >= 2 && wateringMeter > 30) {
+                plantState = 'sprout';
+            }
+            if (wateringClicks >= 4 && wateringMeter > 60) {
+                plantState = 'plant';
+            }
         }
     } else if (gameState === 'win' && mouseX > width / 2 - 75 && mouseX < width / 2 + 75 && mouseY > height / 2 + 150 && mouseY < height / 2 + 190) {
         resetGame();
-    } else if (gameState === 'lose' && mouseX > width / 2 - 75 && mouseX < width / 2 + 75 && mouseY > height / 2 + 50 && mouseY < height / 2 + 90) {
+    } else if (gameState === 'lose' && mouseX > width / 2 - 75 && mouseX < width / 2 + 75 && mouseY > height / 2 + 150 && mouseY < height / 2 + 190) {
         resetGame();
     }
 }
@@ -151,4 +202,5 @@ function resetGame() {
     wateringClicks = 0;
     wateringMeter = 0;
     startTime = 0;
+    lastWaterDecrease = 0;
 }
