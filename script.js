@@ -14,6 +14,10 @@ let plantPositions = [
     {x: 600, y: 450}
 ];
 
+// Background music variables
+let backgroundMusic;
+let musicStarted = false;
+
 // PRELOAD LOADS FILES
 function preload() {
     
@@ -24,6 +28,9 @@ function setup() {
     createCanvas(800, 600);
     textAlign(CENTER);
     textSize(24);
+    
+    // Create background music using oscillators
+    createBackgroundMusic();
 }
 
 // DRAW LOOP REPEATS
@@ -324,6 +331,12 @@ function mousePressed() {
         startTime = millis();
         lastWaterDecrease = millis();
         
+        // Start background music
+        if (!musicStarted) {
+            startBackgroundMusic();
+            musicStarted = true;
+        }
+        
         // Randomly select plant types for each plant
         let availablePlantTypes = ['sunflower', 'rose', 'tulip', 'cactus', 'vine'];
         for (let i = 0; i < 3; i++) {
@@ -362,4 +375,51 @@ function resetGame() {
     wateringMeters = [0, 0, 0];
     startTime = 0;
     lastWaterDecrease = 0;
+}
+
+function createBackgroundMusic() {
+    // Create a simple ambient background music using oscillators
+    backgroundMusic = {
+        osc1: new p5.Oscillator('sine'),
+        osc2: new p5.Oscillator('sine'),
+        osc3: new p5.Oscillator('triangle'),
+        env: new p5.Envelope(),
+        reverb: new p5.Reverb()
+    };
+    
+    // Set up the oscillators with peaceful frequencies
+    backgroundMusic.osc1.freq(220); // A3
+    backgroundMusic.osc2.freq(330); // E4
+    backgroundMusic.osc3.freq(165); // E3
+    
+    // Set low volumes for ambient background music
+    backgroundMusic.osc1.amp(0.05);
+    backgroundMusic.osc2.amp(0.03);
+    backgroundMusic.osc3.amp(0.04);
+    
+    // Add reverb for a more ambient sound
+    backgroundMusic.reverb.process(backgroundMusic.osc1, 3, 2);
+    backgroundMusic.reverb.process(backgroundMusic.osc2, 3, 2);
+    backgroundMusic.reverb.process(backgroundMusic.osc3, 3, 2);
+}
+
+function startBackgroundMusic() {
+    if (backgroundMusic) {
+        backgroundMusic.osc1.start();
+        backgroundMusic.osc2.start();
+        backgroundMusic.osc3.start();
+        
+        // Slowly fade in the music
+        backgroundMusic.osc1.amp(0.05, 2);
+        backgroundMusic.osc2.amp(0.03, 2.5);
+        backgroundMusic.osc3.amp(0.04, 3);
+    }
+}
+
+function stopBackgroundMusic() {
+    if (backgroundMusic) {
+        backgroundMusic.osc1.stop();
+        backgroundMusic.osc2.stop();
+        backgroundMusic.osc3.stop();
+    }
 }
