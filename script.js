@@ -7,6 +7,7 @@ let timeLimit = 8; // Changed to 8 seconds for more challenge
 let startTime;
 let wateringMeter = 0;
 let lastWaterDecrease = 0;
+let plantType = 'sunflower'; // Will be randomly selected
 
 // PRELOAD LOADS FILES
 function preload() {
@@ -45,7 +46,7 @@ function drawStartScreen() {
     textSize(16);
     text('1. Click anywhere to water your plant', width / 2, height / 2.2);
     text('2. Keep the water meter full (blue bar on left)', width / 2, height / 2.05);
-    text('3. Watch your plant grow from seed → sprout → flower', width / 2, height / 1.9);
+    text('3. Watch your plant grow (you\'ll get a random plant type!)', width / 2, height / 1.9);
     text('4. Survive for 8 seconds to win!', width / 2, height / 1.76);
     
     textSize(14);
@@ -131,19 +132,10 @@ function drawPlant(x, y) {
             ellipse(x, y, 20, 15);
             break;
         case 'sprout':
-            fill(139, 69, 19);
-            rect(x - 3, y - 50, 6, 50);
-            fill(34, 139, 34);
-            triangle(x - 20, y - 40, x, y - 60, x + 20, y - 40);
+            drawSprout(x, y);
             break;
         case 'plant':
-            fill(139, 69, 19);
-            rect(x - 5, y - 100, 10, 100);
-            fill(34, 139, 34);
-            ellipse(x - 20, y - 70, 30, 20);
-            ellipse(x + 20, y - 70, 30, 20);
-            fill(255, 255, 0);
-            ellipse(x, y - 100, 30, 30);
+            drawMaturePlant(x, y);
             break;
         case 'dead':
             fill(100, 50, 0);
@@ -151,6 +143,96 @@ function drawPlant(x, y) {
             fill(139, 69, 19);
             ellipse(x - 10, y - 20, 15, 10);
             ellipse(x + 10, y - 15, 12, 8);
+            break;
+    }
+}
+
+function drawSprout(x, y) {
+    // Basic stem for all plants
+    fill(139, 69, 19);
+    rect(x - 3, y - 50, 6, 50);
+    fill(34, 139, 34);
+    
+    if (plantType === 'cactus') {
+        // Cactus sprout - more rectangular
+        fill(50, 150, 50);
+        rect(x - 8, y - 45, 16, 40);
+        fill(40, 120, 40);
+        rect(x - 6, y - 45, 12, 40);
+    } else {
+        // Regular leaf sprout for other plants
+        triangle(x - 20, y - 40, x, y - 60, x + 20, y - 40);
+    }
+}
+
+function drawMaturePlant(x, y) {
+    // Draw stem
+    fill(139, 69, 19);
+    
+    switch (plantType) {
+        case 'sunflower':
+            rect(x - 5, y - 100, 10, 100);
+            fill(34, 139, 34);
+            ellipse(x - 20, y - 70, 30, 20);
+            ellipse(x + 20, y - 70, 30, 20);
+            // Sunflower head
+            fill(255, 165, 0);
+            ellipse(x, y - 100, 35, 35);
+            fill(139, 69, 19);
+            ellipse(x, y - 100, 15, 15);
+            break;
+            
+        case 'rose':
+            rect(x - 4, y - 90, 8, 90);
+            fill(34, 139, 34);
+            ellipse(x - 15, y - 60, 25, 15);
+            ellipse(x + 15, y - 65, 25, 15);
+            // Rose flower
+            fill(220, 20, 60);
+            ellipse(x, y - 90, 25, 25);
+            fill(139, 0, 0);
+            ellipse(x, y - 90, 12, 12);
+            break;
+            
+        case 'tulip':
+            rect(x - 3, y - 85, 6, 85);
+            fill(34, 139, 34);
+            ellipse(x - 12, y - 55, 20, 12);
+            ellipse(x + 12, y - 60, 20, 12);
+            // Tulip flower
+            fill(255, 20, 147);
+            ellipse(x - 8, y - 85, 16, 25);
+            ellipse(x + 8, y - 85, 16, 25);
+            ellipse(x, y - 90, 16, 25);
+            break;
+            
+        case 'cactus':
+            // No traditional stem for cactus
+            fill(50, 150, 50);
+            rect(x - 12, y - 80, 24, 80);
+            fill(40, 120, 40);
+            rect(x - 10, y - 80, 20, 80);
+            // Cactus arms
+            rect(x - 25, y - 60, 15, 6);
+            rect(x + 10, y - 45, 15, 6);
+            // Cactus flower
+            fill(255, 105, 180);
+            ellipse(x, y - 80, 15, 15);
+            break;
+            
+        case 'vine':
+            rect(x - 3, y - 70, 6, 70);
+            fill(34, 139, 34);
+            // Vine leaves
+            ellipse(x - 15, y - 60, 18, 12);
+            ellipse(x + 18, y - 50, 18, 12);
+            ellipse(x - 12, y - 40, 18, 12);
+            ellipse(x + 15, y - 30, 18, 12);
+            // Small purple flowers
+            fill(138, 43, 226);
+            ellipse(x - 15, y - 65, 8, 8);
+            ellipse(x + 18, y - 55, 8, 8);
+            ellipse(x - 12, y - 45, 8, 8);
             break;
     }
 }
@@ -185,6 +267,9 @@ function mousePressed() {
         gameState = 'gameplay';
         startTime = millis();
         lastWaterDecrease = millis();
+        // Randomly select a plant type
+        let plantTypes = ['sunflower', 'rose', 'tulip', 'cactus', 'vine'];
+        plantType = plantTypes[Math.floor(Math.random() * plantTypes.length)];
     } else if (gameState === 'gameplay') {
         // Only water if plant is not dead
         if (plantState !== 'dead') {
@@ -213,4 +298,5 @@ function resetGame() {
     wateringMeter = 0;
     startTime = 0;
     lastWaterDecrease = 0;
+    plantType = 'sunflower'; // Reset to default
 }
