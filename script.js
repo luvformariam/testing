@@ -38,10 +38,20 @@ function drawStartScreen() {
     fill(255);
     textSize(48);
     text('The Journey of Hope', width / 2, height / 3);
+    
     textSize(20);
-    text('Water your plant before time runs out!', width / 2, height / 2.2);
+    text('How to Play:', width / 2, height / 2.5);
+    
     textSize(16);
-    text('Click to water - keep the plant alive for 10 seconds!', width / 2, height / 2);
+    text('1. Click anywhere to water your plant', width / 2, height / 2.2);
+    text('2. Keep the water meter full (blue bar on left)', width / 2, height / 2.05);
+    text('3. Watch your plant grow from seed → sprout → flower', width / 2, height / 1.9);
+    text('4. Survive for 10 seconds to win!', width / 2, height / 1.76);
+    
+    textSize(14);
+    fill(255, 200, 200);
+    text('Warning: If the water runs out, your plant will die!', width / 2, height / 1.6);
+    
     fill(0, 100, 200);
     rect(width / 2 - 75, height / 2 + 50, 150, 40, 10);
     fill(255);
