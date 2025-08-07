@@ -386,14 +386,8 @@ function drawProgressInfo() {
     text("Plants Grown: " + plantsGrown + "/3", 100, 30);
     
     if (hopeBlossomUnlocked) {
-        // Add black stroke for visibility
-        strokeWeight(3);
-        stroke(0);
-        fill(255, 255, 0); // Brighter yellow
-        textSize(20); // Larger text
+        fill(255, 215, 0);
         text("Hope Blossom Unlocked!", 100, 150);
-        noStroke(); // Reset stroke
-        textSize(16); // Reset text size for other elements
     }
 }
 
