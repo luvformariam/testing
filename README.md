@@ -1,51 +1,22 @@
-# Interactive Avatar Starter Code
-This is a place for you to start building your Interactive Avatar Project!
+# The Journey of Hope
 
-### Project Requirements
-Your project should:
-- Include at least six shapes. 
-- Include at least three colors.
-- Include at least one clearly named variable that stores a feature of your avatar. 
-- Include at least one conditional statement.
-- Include mouse interaction.
-- Optional:
-  - Include 2-3 features that personalize your avatar.
-  - Include text that reflects your personalized avatar.
-  
-### Optional Spice Level + Extensions
-You can extend your project further by:
-- Trying a Spice Level Challenge (See Part 5)
-- Adding more features (See HQ for details)
-- Adding another conditional (See HQ for details)
-- Adding random colors (See HQ for details)
+## What the project is
+This is a game where you grow plants by clicking on them to water them. You have to keep three plants alive at the same time by making sure they have enough water. After you grow three plants, you get to grow a special golden flower called the Hope Blossom to win.
 
-###  Attributions
-*If you used any code, ideas, images, or resources from another person or group of people, tell us about it here. Make sure it is in the public domain, has a license that allows you to use it, or is one of your own.
-- Add here if applicable
+## Why you made it
+I made this game to practice managing multiple things at once under time pressure. The idea of keeping plants alive by watering them is like learning to code - you need to keep practicing or your skills get rusty. The game teaches you to pay attention to several things at the same time.
 
+## How you made it
+I built the game using p5.js, a drawing library for JavaScript. Here's what I added:
+- Different screens for starting, playing, winning, and losing
+- Three plant spots that you click to water
+- Water meters that go down over time
+- A timer that counts down
+- Five different plant types that appear randomly (sunflower, rose, tulip, cactus, vine)
+- A special Hope Blossom that appears after you grow three plants
+- Different drawing code for each plant type
 
----
+## What you struggled with and what you learned
+The hardest part was making sure the water goes down at the right speed - not too fast and not too slow. I also had trouble making sure the game knew which plant you clicked on.
 
-## File Overview
-
-### ← script.js
-
-This is where we will add the JavaScript code for our game.
-
-### ← assets
-
-Drag in assets, like images, to add them to your project. If you are adding an image, it is best to save it to your computer, then upload the file to the `assets` folder. The url of the image will be `assets/example.jpg` or `assets/example.png`.
-
-### ← index.html
-
-The HTML file contains HTML code that sets up a webpage for our game. We also add libraries in this file using HTML tags.
-
-### ← README.md
-
-That's this file. This is the place to tell people more about what your game does and how you built it. 
-
-### ← style.css
-
-The CSS file adds styling rules to your content like changing colors and fonts. We will not use this file for our game and instead update the style of our game in the script.js file.
-
-
+I learned how to track multiple things at once using lists (arrays). I also learned how to use setTimeout to make things happen after a delay (like resetting plants after they grow). The most important lesson was that making a fun game takes lots of testing to get the difficulty just right.
